@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+data/*.jsonl
+data/*.csv
+.pytest_cache/
+.Rhistory

@@ -1,0 +1,2 @@
+# Runner and analysis exporter are pure stdlib. R analysis is base R.
+pytest>=8.0

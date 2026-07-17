@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest   # R is preinstalled on this image
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pytest
+      - run: python stimuli/generate.py
+      - run: python -m pytest tests/ -q
+      - name: mock collection (synthetic agents, zero cost)
+        run: python -m runner.run --models mock-tk mock-evmax mock-averse mock-random --k 10
+      - run: python analysis/export_csv.py
+      - run: Rscript analysis/01_fit.R
+      - name: parameter recovery gate
+        run: Rscript analysis/02_recovery.R
